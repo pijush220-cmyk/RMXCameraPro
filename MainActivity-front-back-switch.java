@@ -155,12 +155,18 @@ public class MainActivity extends ComponentActivity {
             .requireLensFacing(nextLensFacing)
             .build();
 
-        if (!cameraProvider.hasCamera(nextSelector)) {
-            Toast.makeText(this,
-                nextLensFacing == CameraSelector.LENS_FACING_FRONT
-                    ? "Front camera is not available."
-                    : "Back camera is not available.",
-                Toast.LENGTH_SHORT).show();
+        try {
+            if (!cameraProvider.hasCamera(nextSelector)) {
+                Toast.makeText(this,
+                    nextLensFacing == CameraSelector.LENS_FACING_FRONT
+                        ? "Front camera is not available."
+                        : "Back camera is not available.",
+                    Toast.LENGTH_SHORT).show();
+                return;
+            }
+        } catch (androidx.camera.core.CameraInfoUnavailableException e) {
+            Toast.makeText(this, "Unable to check camera availability: " + e.getMessage(),
+                Toast.LENGTH_LONG).show();
             return;
         }
 
