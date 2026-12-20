@@ -29,6 +29,7 @@ jobs:
       - name: Build APK
         run: |
           cd extracted/RMXCameraPro
+          cp ../../MainActivity-front-back-switch.java app/src/main/java/com/rmx/camerapro/MainActivity.java
           gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
